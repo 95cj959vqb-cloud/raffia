@@ -1,0 +1,1433 @@
+<!DOCTYPE html>
+
+<html lang="ar" dir="rtl">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>رفرفة أثر | نادي نبراس</title>
+
+<style>
+
+:root {
+
+  --petrol:#00676E;
+
+  --dark:#03252F;
+
+  --gold:#B08B44;
+
+  --beige:#F5EDE2;
+
+  --cream:#FFEDCD;
+
+  --muted:#718083;
+
+}
+
+* { box-sizing:border-box; }
+
+body {
+
+  margin:0;
+
+  font-family:Tahoma,Arial,sans-serif;
+
+  background:var(--beige);
+
+  color:var(--dark);
+
+  min-height:100vh;
+
+}
+
+.container {
+
+  max-width:760px;
+
+  margin:auto;
+
+  padding:20px 16px 45px;
+
+}
+
+header {
+
+  text-align:center;
+
+  padding:25px 10px;
+
+}
+
+.logo {
+
+  color:var(--gold);
+
+  font-size:14px;
+
+  letter-spacing:3px;
+
+  margin-bottom:12px;
+
+}
+
+h1 {
+
+  font-size:36px;
+
+  margin:8px 0;
+
+  color:var(--dark);
+
+}
+
+.subtitle {
+
+  color:var(--petrol);
+
+  font-size:15px;
+
+}
+
+.card {
+
+  background:white;
+
+  border-radius:20px;
+
+  padding:25px;
+
+  margin:15px 0;
+
+  box-shadow:0 8px 25px rgba(3,37,47,.07);
+
+}
+
+h2 {
+
+  color:var(--petrol);
+
+  margin-top:0;
+
+}
+
+button {
+
+  font-family:inherit;
+
+  cursor:pointer;
+
+  border:none;
+
+  border-radius:12px;
+
+  padding:14px 20px;
+
+  font-size:16px;
+
+  transition:.2s;
+
+}
+
+button:disabled {
+
+  opacity:.5;
+
+  cursor:not-allowed;
+
+}
+
+.primary {
+
+  background:var(--petrol);
+
+  color:white;
+
+  width:100%;
+
+  margin-top:12px;
+
+}
+
+.primary:hover {
+
+  background:var(--dark);
+
+}
+
+.hidden {
+
+  display:none !important;
+
+}
+
+.center {
+
+  text-align:center;
+
+}
+
+.info {
+
+  display:flex;
+
+  justify-content:space-between;
+
+  gap:10px;
+
+  margin-bottom:15px;
+
+  flex-wrap:wrap;
+
+}
+
+.badge {
+
+  background:var(--cream);
+
+  padding:10px 14px;
+
+  border-radius:10px;
+
+  font-size:14px;
+
+}
+
+.progress-bg {
+
+  height:8px;
+
+  background:#e6e9e6;
+
+  border-radius:20px;
+
+  overflow:hidden;
+
+  margin:18px 0;
+
+}
+
+.progress {
+
+  height:100%;
+
+  width:0;
+
+  background:var(--gold);
+
+  transition:.3s;
+
+}
+
+.evidence-label {
+
+  color:var(--gold);
+
+  font-size:14px;
+
+  font-weight:bold;
+
+  margin-bottom:12px;
+
+}
+
+.evidence-title {
+
+  font-size:23px;
+
+  color:var(--dark);
+
+  margin-bottom:18px;
+
+}
+
+.evidence-text {
+
+  background:#faf8f3;
+
+  border-right:4px solid var(--gold);
+
+  padding:20px;
+
+  border-radius:12px;
+
+  line-height:2.1;
+
+  font-size:17px;
+
+  white-space:pre-line;
+
+}
+
+.evidence-hint {
+
+  color:var(--muted);
+
+  font-size:13px;
+
+  line-height:1.8;
+
+  margin-top:18px;
+
+}
+
+.question-number {
+
+  color:var(--gold);
+
+  font-size:14px;
+
+  font-weight:bold;
+
+}
+
+.question {
+
+  font-size:19px;
+
+  line-height:1.9;
+
+  margin:15px 0 22px;
+
+}
+
+.option {
+
+  display:block;
+
+  width:100%;
+
+  text-align:right;
+
+  background:#f7f8f6;
+
+  border:1px solid #e2e8e5;
+
+  color:var(--dark);
+
+  margin:10px 0;
+
+  line-height:1.8;
+
+}
+
+.option:hover:not(:disabled) {
+
+  border-color:var(--petrol);
+
+  background:#edf5f3;
+
+}
+
+.option.correct {
+
+  background:#e5f5e9;
+
+  color:#176b35;
+
+  border:2px solid #2e9d50;
+
+}
+
+.option.wrong {
+
+  background:#fff0ef;
+
+  color:#b42318;
+
+  border:2px solid #d92d20;
+
+}
+
+.feedback {
+
+  display:none;
+
+  padding:14px;
+
+  border-radius:12px;
+
+  margin-top:15px;
+
+  line-height:1.8;
+
+  font-weight:bold;
+
+  text-align:center;
+
+}
+
+.feedback.success {
+
+  display:block;
+
+  background:#e5f5e9;
+
+  color:#176b35;
+
+}
+
+.feedback.error {
+
+  display:block;
+
+  background:#fff0ef;
+
+  color:#b42318;
+
+}
+
+.note {
+
+  font-size:13px;
+
+  color:var(--muted);
+
+  line-height:1.9;
+
+}
+
+.relationship-image {
+
+  width:100%;
+
+  display:block;
+
+  border-radius:14px;
+
+  margin:18px auto;
+
+  border:1px solid #e5e5e5;
+
+  cursor:zoom-in;
+
+}
+
+.image-hint {
+
+  color:var(--muted);
+
+  font-size:13px;
+
+  text-align:center;
+
+  line-height:1.8;
+
+}
+
+.image-zoom {
+
+  position:fixed;
+
+  inset:0;
+
+  background:rgba(3,37,47,.94);
+
+  z-index:9999;
+
+  display:flex;
+
+  align-items:center;
+
+  justify-content:center;
+
+  padding:15px;
+
+}
+
+.image-zoom img {
+
+  max-width:100%;
+
+  max-height:90vh;
+
+  object-fit:contain;
+
+  border-radius:10px;
+
+}
+
+.close-zoom {
+
+  position:absolute;
+
+  top:15px;
+
+  left:15px;
+
+  background:white;
+
+  color:var(--dark);
+
+  width:45px;
+
+  height:45px;
+
+  border-radius:50%;
+
+  font-size:22px;
+
+  padding:0;
+
+}
+
+.final-time {
+
+  font-size:48px;
+
+  color:var(--gold);
+
+  font-weight:bold;
+
+  margin:25px;
+
+}
+
+footer {
+
+  text-align:center;
+
+  color:var(--muted);
+
+  font-size:12px;
+
+  margin-top:25px;
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+<header>
+
+  <div class="logo">نادي نبراس</div>
+
+  <h1>رفرفة أثر</h1>
+
+  <div class="subtitle">كل أثر يترك حكاية</div>
+
+</header>
+
+<!-- شاشة البداية -->
+
+<section id="startScreen" class="card">
+
+  <h2>مرحبًا بكم في رفرفة أثر</h2>
+
+  <p style="line-height:2">
+
+    أمامكم قصة بدأت بتفاصيل قد تبدو عادية، لكنها مع الوقت تحولت
+
+    إلى سلسلة من الأحداث والمواقف التي تركت أثرًا في أكثر من شخص.
+
+  </p>
+
+  <p style="line-height:2">
+
+    ستظهر أمامكم أدلة مختلفة، بعضها رسائل وبعضها مواقف وتسجيلات.
+
+    مهمتكم جمع التفاصيل وربطها ببعضها للوصول إلى الحقيقة.
+
+  </p>
+
+  <p style="line-height:2">
+
+    بعد كل دليل ستظهر أسئلة تختبر قدرتكم على التحليل.
+
+    لا تتسرعوا في الحكم، فليس كل ما يظهر أمامكم يمثل الحقيقة كاملة.
+
+  </p>
+
+  <div style="background:#faf8f3;padding:17px;border-radius:12px;line-height:2">
+
+    <strong style="color:var(--petrol)">مهمتكم:</strong>
+
+    <br>
+
+    اكتشاف الشخصيات، وفهم دوافعها، وربط الأدلة،
+
+    والوصول إلى الصورة الكاملة للأحداث.
+
+  </div>
+
+  <button class="primary" onclick="startGame()">
+
+    ابدأ التجربة
+
+  </button>
+
+  <p class="note center">
+
+    8 أدلة | 12 سؤالًا | الوقت هو الفيصل.
+
+  </p>
+
+</section>
+
+<!-- خريطة العلاقات -->
+
+<section id="relationshipScreen" class="card hidden">
+
+  <div class="center">
+
+    <div class="evidence-label">قبل بدء التحقيق</div>
+
+    <h2>خريطة العلاقات بين الشخصيات</h2>
+
+    <p style="line-height:2">
+
+      تعرّفوا على الشخصيات والعلاقات التي تربط بينها.
+
+      قد تساعدكم هذه الخريطة على فهم الأدلة وربط الأحداث لاحقًا.
+
+    </p>
+
+  </div>
+
+  <img
+
+    src="relationship-map.jpg"
+
+    alt="خريطة العلاقات بين الشخصيات"
+
+    class="relationship-image"
+
+    onclick="zoomImage()"
+
+  >
+
+  <p class="image-hint">
+
+    اضغطوا على الصورة لتكبيرها ومراجعة تفاصيلها.
+
+  </p>
+
+  <button class="primary" onclick="continueToEvidence()">
+
+    ابدأوا جمع الأدلة
+
+  </button>
+
+</section>
+
+<!-- تكبير الصورة -->
+
+<div id="imageZoom" class="image-zoom hidden" onclick="closeZoom()">
+
+  <button class="close-zoom" onclick="closeZoom()">×</button>
+
+  <img
+
+    src="relationship-map.jpg"
+
+    alt="خريطة العلاقات مكبرة"
+
+    onclick="event.stopPropagation()"
+
+  >
+
+</div>
+
+<!-- الأدلة -->
+
+<section id="evidenceScreen" class="card hidden">
+
+  <div class="info">
+
+    <span class="badge" id="evidenceCounter"></span>
+
+    <span class="badge" id="evidenceTimer"></span>
+
+  </div>
+
+  <div class="progress-bg">
+
+    <div class="progress" id="evidenceProgress"></div>
+
+  </div>
+
+  <div class="evidence-label" id="evidenceLabel"></div>
+
+  <h2 class="evidence-title" id="evidenceTitle"></h2>
+
+  <div class="evidence-text" id="evidenceText"></div>
+
+  <p class="evidence-hint">
+
+    اقرأوا الدليل بعناية، وانتبهوا للتفاصيل الصغيرة.
+
+    قد تحتاجون إليها في الأسئلة القادمة.
+
+  </p>
+
+  <button class="primary" onclick="showEvidenceQuestions()">
+
+    التالي
+
+  </button>
+
+</section>
+
+<!-- الأسئلة -->
+
+<section id="gameScreen" class="card hidden">
+
+  <div class="info">
+
+    <span class="badge" id="timer">الوقت: 00:00</span>
+
+  </div>
+
+  <div class="progress-bg">
+
+    <div class="progress" id="progress"></div>
+
+  </div>
+
+  <div class="question-number" id="questionNumber"></div>
+
+  <div class="question" id="questionText"></div>
+
+  <div id="options"></div>
+
+  <div id="feedback" class="feedback"></div>
+
+  <button id="nextBtn" class="primary" onclick="nextQuestion()" disabled>
+
+    التالي
+
+  </button>
+
+</section>
+
+<!-- النهاية -->
+
+<section id="finishScreen" class="card hidden center">
+
+  <h2>اكتملت الرحلة!</h2>
+
+  <p style="line-height:2">
+
+    أحسنتم! لقد وصلتم إلى نهاية الأدلة.
+
+    انتهت مهمتكم بنجاح.
+
+  </p>
+
+  <div class="final-time" id="finalTime"></div>
+
+  <p style="line-height:2">
+
+    سجّلوا وقتكم وقارنوه مع وقت الفريق الآخر.
+
+    الفريق الأسرع هو الفائز!
+
+  </p>
+
+  <div style="background:#faf8f3;padding:17px;border-radius:12px;line-height:2">
+
+    <strong style="color:var(--petrol)">رسالة رفرفة أثر</strong>
+
+    <br>
+
+    أحيانًا تكون الملاحظة الصغيرة بداية لتغيير كبير.
+
+    لا تتسرع في الحكم، كن سببًا في الدعم، ولا تتردد في طلب المساعدة.
+
+  </div>
+
+  <button class="primary" onclick="location.reload()">
+
+    إعادة التجربة
+
+  </button>
+
+</section>
+
+<footer>نادي نبراس | رفرفة أثر</footer>
+
+</div>
+
+<script>
+
+const evidence = [
+
+{
+
+ title:"المقارنات",
+
+ text:`في التجمعات العائلية، اعتاد مازن سماع عبارات تقارنه براكان.
+
+كانت تتكرر أمام الجميع عبارات مثل:
+
+«ليش ما تصير مثل راكان؟»
+
+مع مرور الوقت، بدأت هذه المقارنات تترك أثرًا في نفس مازن،
+
+وتحوّل شعوره إلى غيرة ونقص تجاه راكان.`
+
+},
+
+{
+
+ title:"الصمت",
+
+ text:`لاحظت ليان، أخت راكان، تغيرًا واضحًا في تصرفاته وغيابه المتكرر.
+
+كانت تدرك أن هناك شيئًا غير طبيعي، لكنها لم تتحدث عما لاحظته،
+
+وكان خوفها من اللوم سببًا في إخفاء بعض التفاصيل.
+
+بقيت الأسئلة دون إجابة، واستمر الصمت.`
+
+},
+
+{
+
+ title:"الرسائل",
+
+ text:`بدأ سلمان بمساعدة راكان ماديًا في بعض المواقف.
+
+لكن مع الوقت، تغيرت طبيعة العلاقة.
+
+أصبح سلمان يستخدم الرسائل والأسرار التي يعرفها عن راكان
+
+للضغط عليه وتهديده، ويطلب المال مقابل عدم كشف ما يعرفه.
+
+لم تعد المساعدة مساعدة، بل تحولت إلى وسيلة ابتزاز.`
+
+},
+
+{
+
+ title:"السر",
+
+ text:`سبق أن كشف راكان سرًا شخصيًا لجود، أخت مازن.
+
+تسبب انكشاف السر في تضرر علاقاتها وفقدانها جزءًا من ثقتها بنفسها.
+
+ومع مرور الوقت، بقي أثر الموقف في نفسها،
+
+وأصبح ما تعرضت له سببًا في رغبتها بالانتقام.`
+
+},
+
+{
+
+ title:"المقطع",
+
+ text:`ظهر مقطع مصور لراكان في حالة سيئة.
+
+كان مازن بجانبه، بينما كان سلمان يصور ما يحدث.
+
+انتشر المقطع وأصبح مصدرًا لكثير من التساؤلات.
+
+لكن المقطع لا يكشف وحده كل ما حدث قبل التصوير،
+
+ولا يوضح جميع الأدوار أو الدوافع.`
+
+},
+
+{
+
+ title:"المنشور",
+
+ text:`بعد ظهور المقطع، نشرت جود عبارة توحي بأن كل شخص نال ما يستحقه.
+
+جاء المنشور في وقت حساس،
+
+وبدا مرتبطًا بما تعرضت له سابقًا بعد كشف سرها.
+
+أثار المنشور تساؤلات حول علاقتها بالأحداث
+
+ومدى ارتباط تصرفها برغبتها في الانتقام.`
+
+},
+
+{
+
+ title:"الظرف",
+
+ text:`وصل ظرف يحتوي على صورة عائلية قديمة.
+
+وكانت بداخله عبارة:
+
+«أنت تعرف الحقيقة، لكنك مو مستعد تعترف بدورك فيها».
+
+لم يوضح الظرف هوية مرسله،
+
+لكن الصورة والعبارة فتحتا بابًا جديدًا للتساؤل:
+
+هل كانت هناك أدوار لم يواجه أصحابها مسؤوليتها؟`
+
+},
+
+{
+
+ title:"التسجيل الأخير",
+
+ text:`في التسجيل الأخير، تحدث الأب عن معرفته بأن راكان يمر بمشكلة.
+
+لكنه طلب إخفاء الأمر خوفًا من نظرة الناس
+
+وتأثر سمعة العائلة.
+
+كان يظن أن الصمت سيحمي الأسرة،
+
+لكن إخفاء المشكلة قد يؤخر الوصول إلى المساعدة المناسبة.
+
+وهنا تظهر حقيقة مهمة:
+
+الصمت لا يعني أن المشكلة اختفت.`
+
+}
+
+];
+
+const questions = [
+
+{
+
+ evidence:0,
+
+ q:"ما العامل الذي ساهم في تكوين شعور مازن بالنقص تجاه راكان؟",
+
+ options:[
+
+  "اختلاف اهتماماتهما الشخصية",
+
+  "المقارنات العائلية المتكررة بينهما",
+
+  "ابتعاد راكان عن التجمعات العائلية",
+
+  "عدم مشاركة مازن في أنشطة العائلة"
+
+ ],
+
+ a:1
+
+},
+
+{
+
+ evidence:1,
+
+ q:"ما التفسير الأدق لتصرف ليان عندما لاحظت تغير راكان لكنها لم تتحدث؟",
+
+ options:[
+
+  "لم تكن متأكدة من وجود مشكلة، فاختارت تجاهل الأمر نهائيًا",
+
+  "كانت تحاول حماية راكان من تدخل الآخرين دون إدراك خطورة الصمت",
+
+  "كانت تخشى اللوم، فاختارت إخفاء بعض التفاصيل",
+
+  "كانت تعتقد أن المشكلة تخص مازن وليس راكان"
+
+ ],
+
+ a:2
+
+},
+
+{
+
+ evidence:2,
+
+ q:"ما الذي يميز تصرف سلمان عن مجرد تقديم المساعدة؟",
+
+ options:[
+
+  "أنه بدأ المساعدة ثم حوّل معرفة الأسرار إلى وسيلة ضغط وابتزاز",
+
+  "أنه حاول إقناع العائلة بالتدخل دون الرجوع لراكان",
+
+  "أنه رفض المساعدة بعد معرفته بالمشكلة",
+
+  "أنه نشر تفاصيل القضية دون أن يطلب منه أحد ذلك"
+
+ ],
+
+ a:0
+
+},
+
+{
+
+ evidence:2,
+
+ q:"أي عنصر جعل موقف سلمان أكثر خطورة؟",
+
+ options:[
+
+  "معرفته بأفراد العائلة",
+
+  "تقديمه مساعدة مالية في البداية",
+
+  "احتفاظه برسائل وأسرار واستخدامها للتهديد",
+
+  "وجوده في بعض التجمعات العائلية"
+
+ ],
+
+ a:2
+
+},
+
+{
+
+ evidence:3,
+
+ q:"ما الدافع الأقرب وراء تصرف جود تجاه راكان؟",
+
+ options:[
+
+  "محاولة حماية مازن من تكرار التجربة",
+
+  "الخوف من انكشاف سر عائلي قديم",
+
+  "الرغبة في الحصول على مساعدة سلمان",
+
+  "الانتقام بسبب الضرر الذي تعرضت له بعد كشف سرها"
+
+ ],
+
+ a:3
+
+},
+
+{
+
+ evidence:3,
+
+ q:"ما العلاقة بين سر راكان الذي كشفه لجود وتصرفها لاحقًا؟",
+
+ options:[
+
+  "تحول الضرر الذي تعرضت له جود إلى دافع للانتقام",
+
+  "جعلها تثق براكان أكثر من السابق",
+
+  "دفعها إلى طلب المساعدة من ليان",
+
+  "أثبت لها أن مازن كان يعرف السر منذ البداية"
+
+ ],
+
+ a:0
+
+},
+
+{
+
+ evidence:4,
+
+ q:"ما الاستنتاج الأكثر دقة عند مشاهدة المقطع؟",
+
+ options:[
+
+  "وجود مازن بجانب راكان يثبت أنه المسؤول عن حالته",
+
+  "المقطع وحده لا يوضح كامل الأدوار، لكنه يكشف وجود أطراف مرتبطة بالواقعة",
+
+  "تصوير سلمان للمقطع يعني أنه لم يكن يعرف راكان",
+
+  "المقطع دليل كافٍ لمعرفة جميع تفاصيل ما حدث"
+
+ ],
+
+ a:1
+
+},
+
+{
+
+ evidence:5,
+
+ q:"كيف يمكن فهم المنشور الذي نشرته جود بعد ظهور المقطع؟",
+
+ options:[
+
+  "إعلان عن رغبتها في مساعدة راكان",
+
+  "محاولة لإثبات أن سلمان كان مخطئًا",
+
+  "إشارة تحمل طابع الانتقام وربط ما حدث بما تعرضت له سابقًا",
+
+  "رسالة موجهة للعائلة لطلب التدخل"
+
+ ],
+
+ a:2
+
+},
+
+{
+
+ evidence:6,
+
+ q:"ما المعنى الأعمق للعبارة الموجودة في الظرف؟",
+
+ options:[
+
+  "أن شخصًا واحدًا فقط يعرف جميع تفاصيل الأحداث",
+
+  "أن راكان هو المسؤول الوحيد عما حدث",
+
+  "أن الأدلة الموجودة غير كافية للوصول لأي استنتاج",
+
+  "أن بعض الأطراف قد تعرف جزءًا من الحقيقة لكنها تتجنب مواجهة مسؤوليتها"
+
+ ],
+
+ a:3
+
+},
+
+{
+
+ evidence:6,
+
+ q:"ما الذي تكشفه صورة العائلة القديمة عند ربطها ببقية الأدلة؟",
+
+ options:[
+
+  "أن الأحداث بدأت بعد نشر المقطع مباشرة",
+
+  "أن الأحداث لها امتداد داخل العلاقات العائلية وليست مجرد موقف منفصل",
+
+  "أن جميع أفراد العائلة كانوا على علم بالتفاصيل نفسها",
+
+  "أن مازن لم يكن له أي دور في الأحداث"
+
+ ],
+
+ a:1
+
+},
+
+{
+
+ evidence:7,
+
+ q:"ما الذي يوضحه موقف الأب بصورة أساسية؟",
+
+ options:[
+
+  "أن الخوف من نظرة المجتمع وسمعة العائلة قد يدفع إلى إخفاء المشكلة وتأخير طلب المساعدة",
+
+  "أن الأب لم يكن يعرف بوجود أي تغيرات",
+
+  "أن إخفاء المشكلة هو الحل الأفضل لحماية الأسرة",
+
+  "أن المشكلة انتهت بمجرد معرفة الأب بها"
+
+ ],
+
+ a:0
+
+},
+
+{
+
+ evidence:7,
+
+ q:"بعد جمع الأدلة، أي تصور يعكس فهمًا أشمل للقصة؟",
+
+ options:[
+
+  "أن مازن هو السبب الوحيد، ولو لم يقارن براكان لما حدث شيء",
+
+  "أن المشكلة مرتبطة بشخص واحد ولا علاقة للمحيطين به",
+
+  "أن تدخل العائلة وحده كافٍ دون الحاجة إلى مختصين",
+
+  "أن ضغوطًا وصمتًا وابتزازًا وانتقامًا ساهمت في تعقيد الأحداث، وأن طلب المساعدة مهم"
+
+ ],
+
+ a:3
+
+}
+
+];
+
+let currentEvidence = 0;
+
+let currentQuestion = 0;
+
+let selected = false;
+
+let startTime = 0;
+
+let timerInterval;
+
+let elapsed = 0;
+
+function startGame() {
+
+ document.getElementById("startScreen").classList.add("hidden");
+
+ document.getElementById("relationshipScreen").classList.remove("hidden");
+
+ startTime = Date.now();
+
+ timerInterval = setInterval(updateTimer,1000);
+
+}
+
+function continueToEvidence() {
+
+ document.getElementById("relationshipScreen").classList.add("hidden");
+
+ showEvidence();
+
+}
+
+function zoomImage() {
+
+ document.getElementById("imageZoom").classList.remove("hidden");
+
+}
+
+function closeZoom() {
+
+ document.getElementById("imageZoom").classList.add("hidden");
+
+}
+
+function updateTimer() {
+
+ elapsed = Math.floor((Date.now()-startTime)/1000);
+
+ const time = formatTime(elapsed);
+
+ document.getElementById("timer").textContent="الوقت: "+time;
+
+ document.getElementById("evidenceTimer").textContent="الوقت: "+time;
+
+}
+
+function showEvidence() {
+
+ document.getElementById("gameScreen").classList.add("hidden");
+
+ document.getElementById("evidenceScreen").classList.remove("hidden");
+
+ const item = evidence[currentEvidence];
+
+ document.getElementById("evidenceCounter").textContent =
+
+ "الدليل "+(currentEvidence+1)+" من "+evidence.length;
+
+ document.getElementById("evidenceLabel").textContent =
+
+ "الدليل رقم "+(currentEvidence+1);
+
+ document.getElementById("evidenceTitle").textContent = item.title;
+
+ document.getElementById("evidenceText").textContent = item.text;
+
+ document.getElementById("evidenceProgress").style.width =
+
+ ((currentEvidence)/evidence.length*100)+"%";
+
+}
+
+function showEvidenceQuestions() {
+
+ const nextQuestionIndex = questions.findIndex(
+
+  (q,index) => q.evidence === currentEvidence &&
+
+  index >= currentQuestion
+
+ );
+
+ if(nextQuestionIndex === -1) {
+
+  currentEvidence++;
+
+  if(currentEvidence < evidence.length) {
+
+   showEvidence();
+
+  } else {
+
+   finishGame();
+
+  }
+
+  return;
+
+ }
+
+ currentQuestion = nextQuestionIndex;
+
+ document.getElementById("evidenceScreen").classList.add("hidden");
+
+ document.getElementById("gameScreen").classList.remove("hidden");
+
+ showQuestion();
+
+}
+
+function showQuestion() {
+
+ selected = false;
+
+ const q = questions[currentQuestion];
+
+ document.getElementById("questionNumber").textContent =
+
+ "السؤال "+(currentQuestion+1)+" من "+questions.length;
+
+ document.getElementById("questionText").textContent = q.q;
+
+ document.getElementById("progress").style.width =
+
+ (currentQuestion/questions.length*100)+"%";
+
+ const optionsDiv = document.getElementById("options");
+
+ optionsDiv.innerHTML = "";
+
+ const feedback = document.getElementById("feedback");
+
+ feedback.className = "feedback";
+
+ feedback.textContent = "";
+
+ q.options.forEach((option,index)=>{
+
+  const btn = document.createElement("button");
+
+  btn.className = "option";
+
+  btn.textContent = ["أ","ب","ج","د"][index]+" — "+option;
+
+  btn.onclick = () => chooseAnswer(index,btn);
+
+  optionsDiv.appendChild(btn);
+
+ });
+
+ const nextBtn = document.getElementById("nextBtn");
+
+ nextBtn.disabled = true;
+
+ nextBtn.textContent = "التالي";
+
+}
+
+function chooseAnswer(index,button) {
+
+ if(selected || button.disabled) return;
+
+ const q = questions[currentQuestion];
+
+ const feedback = document.getElementById("feedback");
+
+ if(index === q.a) {
+
+  selected = true;
+
+  button.classList.add("correct");
+
+  document.querySelectorAll(".option").forEach(btn=>{
+
+   btn.disabled = true;
+
+  });
+
+  feedback.textContent = "إجابة صحيحة! أحسنتم، يمكنكم الانتقال للسؤال التالي.";
+
+  feedback.className = "feedback success";
+
+  document.getElementById("nextBtn").disabled = false;
+
+ } else {
+
+  button.classList.add("wrong");
+
+  button.disabled = true;
+
+  feedback.textContent = "إجابة غير صحيحة، حاولوا مرة أخرى.";
+
+  feedback.className = "feedback error";
+
+ }
+
+}
+
+function nextQuestion() {
+
+ currentQuestion++;
+
+ if(currentQuestion < questions.length &&
+
+    questions[currentQuestion].evidence === currentEvidence) {
+
+  showQuestion();
+
+ } else {
+
+  currentEvidence++;
+
+  if(currentEvidence < evidence.length) {
+
+   showEvidence();
+
+  } else {
+
+   finishGame();
+
+  }
+
+ }
+
+}
+
+function formatTime(seconds) {
+
+ const min = Math.floor(seconds/60);
+
+ const sec = seconds%60;
+
+ return String(min).padStart(2,"0")+":"+
+
+        String(sec).padStart(2,"0");
+
+}
+
+function finishGame() {
+
+ clearInterval(timerInterval);
+
+ elapsed = Math.floor((Date.now()-startTime)/1000);
+
+ document.getElementById("gameScreen").classList.add("hidden");
+
+ document.getElementById("evidenceScreen").classList.add("hidden");
+
+ document.getElementById("finishScreen").classList.remove("hidden");
+
+ document.getElementById("finalTime").textContent =
+
+ formatTime(elapsed);
+
+}
+
+</script>
+
+</body>
+
+</html>
